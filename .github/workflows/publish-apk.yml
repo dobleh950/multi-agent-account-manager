@@ -1,0 +1,24 @@
+name: Publish APK release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: community-android-universal-release
+          run-id: 52418748202
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la apk
+          APK=$(find apk -name '*.apk' | head -1)
+          cp "$APK" serbaai-multi.apk
+          gh release create v0.9.18-serbaai serbaai-multi.apk --repo ${{ github.repository }} --title "SerbaAI Multi v0.9.18" --notes "SerbaAI Multi - kelola banyak akun AI dari satu aplikasi. Fork dari Multi-Agent Account Manager (Apache-2.0), dibangun dari kode publik tanpa telemetri server resmi."
