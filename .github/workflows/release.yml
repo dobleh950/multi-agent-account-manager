@@ -151,9 +151,9 @@ jobs:
         run: node .pro-overlay/scripts/build-social-bridge.mjs --targets ${{ matrix.targets }} --out-dir src-tauri/binaries
       - if: matrix.name != 'Ubuntu'
         env:
-          DIEHAO_EDITION: official
-          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
-          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
+          SerbaAI Multi_EDITION: official
+          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
+          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.name == 'macOS' && '13.0' || '' }}
         run: npm run tauri -- build ${{ matrix.build }} --config ${{ steps.pro_overlay.outputs.enabled == 'true' && 'src-tauri/tauri.desktop.pro.conf.json' || 'src-tauri/tauri.desktop.conf.json' }} --ci
@@ -161,9 +161,9 @@ jobs:
         if: matrix.name == 'Ubuntu'
         shell: bash
         env:
-          DIEHAO_EDITION: official
-          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
-          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
+          SerbaAI Multi_EDITION: official
+          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
+          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
           APPIMAGE_EXTRACT_AND_RUN: '1'
           NO_STRIP: 'true'
@@ -213,7 +213,7 @@ jobs:
           dmg_out="$dmg_dir/account-manager-macos-universal.dmg"
           ok=0
           for attempt in 1 2 3 4 5; do
-            if hdiutil create -volname "叠号" -srcfolder "$dmg_stage" -ov -format UDZO "$dmg_out"; then
+            if hdiutil create -volname "SerbaAI Multi" -srcfolder "$dmg_stage" -ov -format UDZO "$dmg_out"; then
               ok=1
               break
             fi
@@ -311,14 +311,14 @@ jobs:
       - name: Build pure open-source desktop package
         if: matrix.name != 'Ubuntu'
         env:
-          DIEHAO_EDITION: community
+          SerbaAI Multi_EDITION: community
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.name == 'macOS' && '13.0' || '' }}
         run: npm run tauri -- build ${{ matrix.build }} --config src-tauri/tauri.desktop.conf.json --ci
       - name: Build pure open-source Linux desktop package
         if: matrix.name == 'Ubuntu'
         shell: bash
         env:
-          DIEHAO_EDITION: community
+          SerbaAI Multi_EDITION: community
           APPIMAGE_EXTRACT_AND_RUN: '1'
           NO_STRIP: 'true'
           CARGO_TERM_COLOR: never
@@ -367,7 +367,7 @@ jobs:
           dmg_out="$dmg_dir/community-macos-universal.dmg"
           ok=0
           for attempt in 1 2 3 4 5; do
-            if hdiutil create -volname "叠号社区版" -srcfolder "$dmg_stage" -ov -format UDZO "$dmg_out"; then
+            if hdiutil create -volname "SerbaAI Multi社区版" -srcfolder "$dmg_stage" -ov -format UDZO "$dmg_out"; then
               ok=1
               break
             fi
@@ -473,7 +473,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1Diehao\2',
+                  r'\1SerbaAI Multi\2',
                   txt,
               )
           en_strings.write_text(txt, encoding="utf-8")
@@ -483,7 +483,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               zh_txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1叠号\2',
+                  r'\1SerbaAI Multi\2',
                   zh_txt,
               )
           (zh_dir / "strings.xml").write_text(zh_txt, encoding="utf-8")
@@ -537,9 +537,9 @@ jobs:
       - name: Build test APK
         if: env.APK_VARIANT == 'debug'
         env:
-          DIEHAO_EDITION: official
-          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
-          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
+          SerbaAI Multi_EDITION: official
+          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
+          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: |
           ok=0
@@ -560,9 +560,9 @@ jobs:
       - name: Build release APK
         if: env.APK_VARIANT == 'release'
         env:
-          DIEHAO_EDITION: official
-          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
-          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
+          SerbaAI Multi_EDITION: official
+          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
+          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: |
           ok=0
@@ -692,7 +692,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1Diehao\2',
+                  r'\1SerbaAI Multi\2',
                   txt,
               )
           en_strings.write_text(txt, encoding="utf-8")
@@ -702,7 +702,7 @@ jobs:
           for key in ("app_name", "main_activity_title"):
               zh_txt = re.sub(
                   rf'(<string name="{key}">)[^<]*(</string>)',
-                  r'\1叠号\2',
+                  r'\1SerbaAI Multi\2',
                   zh_txt,
               )
           (zh_dir / "strings.xml").write_text(zh_txt, encoding="utf-8")
@@ -756,7 +756,7 @@ jobs:
       - name: Build Community test APK
         if: env.APK_VARIANT == 'debug'
         env:
-          DIEHAO_EDITION: community
+          SerbaAI Multi_EDITION: community
         run: |
           ok=0
           for attempt in 1 2 3; do
@@ -776,7 +776,7 @@ jobs:
       - name: Build Community release APK
         if: env.APK_VARIANT == 'release'
         env:
-          DIEHAO_EDITION: community
+          SerbaAI Multi_EDITION: community
         run: |
           ok=0
           for attempt in 1 2 3; do
@@ -941,9 +941,9 @@ jobs:
       - run: npm ci
       - name: Build unsigned iOS IPA
         env:
-          DIEHAO_EDITION: official
-          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
-          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
+          SerbaAI Multi_EDITION: official
+          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
+          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: bash scripts/build-ios-ipa.sh
       - uses: actions/upload-artifact@v7
@@ -1095,7 +1095,7 @@ jobs:
             --arg notes "$notes" \
             --arg pub_date "$pub_date" \
             --arg release_page_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" \
-            --arg min_supported_version "${{ vars.DIEHAO_MIN_SUPPORTED_VERSION || '0.9.7' }}" \
+            --arg min_supported_version "${{ vars.SerbaAI Multi_MIN_SUPPORTED_VERSION || '0.9.7' }}" \
             --arg mac_url "${base_url}/account-manager-macos-universal.app.tar.gz" \
             --arg mac_sha "$mac_sha" \
             --argjson mac_size "$mac_size" \
@@ -1221,16 +1221,16 @@ jobs:
             echo "## 版本说明与可验证性"
             echo "- **源码提交**：\`${GITHUB_SHA}\`"
             echo "- **官方版（本页面 \`account-manager-*\`）**：包含官方私有扩展（Pro 功能）与官方服务地址配置；匿名使用统计默认开启（可在设置中随时关闭，使用每日轮换匿名 ID，不携带云账号 Token）。"
-            echo "- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包已单独发布至 [叠号社区版 ${ctag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${ctag})。"
+            echo "- **社区版（独立发布页）**：为避免客户端误更新覆盖，纯开源社区版安装包已单独发布至 [SerbaAI Multi社区版 ${ctag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${ctag})。"
             echo "- **校验文件**：\`SHA256SUMS.txt\`；网络请求与隐私清单见仓库 \`PRIVACY.md\`。"
           } > "$pub_dir/release-notes.txt"
           {
             printf '%s\n' "$notes"
             echo ""
-            echo "## 叠号社区版（纯开源构建）"
+            echo "## SerbaAI Multi社区版（纯开源构建）"
             echo "- **源码提交**：\`${GITHUB_SHA}\`"
             echo "- 仅由公开仓库源码构建，**不注入**任何私有扩展，**不配置**官方服务地址（无官方遥测、无官方热更、无公告/赞助商接口）。"
-            echo "- 官方版请前往 [叠号 ${tag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}) 下载。"
+            echo "- 官方版请前往 [SerbaAI Multi ${tag}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}) 下载。"
             echo "- **校验文件**：\`SHA256SUMS-community.txt\`；网络请求与隐私清单见仓库 \`PRIVACY.md\`。"
           } > "$cpub_dir/release-notes-community.txt"
       - name: Create or update GitHub Releases (Official + separate Community)
@@ -1254,7 +1254,7 @@ jobs:
           )
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "${files[@]}" --clobber
-            gh release edit "$RELEASE_TAG" --title "叠号 $RELEASE_TAG" --notes-file "$pub_dir/release-notes.txt" --latest
+            gh release edit "$RELEASE_TAG" --title "SerbaAI Multi $RELEASE_TAG" --notes-file "$pub_dir/release-notes.txt" --latest
           else
             extra_args=()
             if [ "${{ github.ref_type }}" != "tag" ]; then
@@ -1263,7 +1263,7 @@ jobs:
             gh release create "$RELEASE_TAG" "${files[@]}" \
               "${extra_args[@]}" \
               --latest \
-              --title "叠号 $RELEASE_TAG" \
+              --title "SerbaAI Multi $RELEASE_TAG" \
               --notes-file "$pub_dir/release-notes.txt"
           fi
 
@@ -1279,11 +1279,11 @@ jobs:
           )
           if gh release view "$COMMUNITY_RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$COMMUNITY_RELEASE_TAG" "${cfiles[@]}" --clobber
-            gh release edit "$COMMUNITY_RELEASE_TAG" --title "叠号社区版 $RELEASE_TAG" --notes-file "$cpub_dir/release-notes-community.txt" --latest=false
+            gh release edit "$COMMUNITY_RELEASE_TAG" --title "SerbaAI Multi社区版 $RELEASE_TAG" --notes-file "$cpub_dir/release-notes-community.txt" --latest=false
           else
             gh release create "$COMMUNITY_RELEASE_TAG" "${cfiles[@]}" \
               --target "$GITHUB_SHA" \
               --latest=false \
-              --title "叠号社区版 $RELEASE_TAG" \
+              --title "SerbaAI Multi社区版 $RELEASE_TAG" \
               --notes-file "$cpub_dir/release-notes-community.txt"
           fi
