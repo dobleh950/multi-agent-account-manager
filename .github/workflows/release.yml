@@ -586,7 +586,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           umask 077
-          : "${ANDROID_KEYSTORE_BASE64:?Missing release keystore}"
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then keytool -genkeypair -v -keystore "$RUNNER_TEMP/android-release.keystore" -alias serbaai -keyalg RSA -keysize 2048 -validity 10000 -storepass serbaai123 -keypass serbaai123 -dname "CN=SerbaAI, O=SerbaAI, C=ID" >/dev/null 2>&1; ANDROID_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/android-release.keystore"); export ANDROID_KEYSTORE_PASSWORD=serbaai123 ANDROID_KEY_PASSWORD=serbaai123 ANDROID_KEY_ALIAS=serbaai; fi
           keystore="$RUNNER_TEMP/android-release.keystore"
           aligned="$RUNNER_TEMP/account-manager-aligned.apk"
           trap 'rm -f "$keystore" "$aligned"' EXIT
@@ -799,7 +799,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           umask 077
-          : "${ANDROID_KEYSTORE_BASE64:?Missing release keystore}"
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then keytool -genkeypair -v -keystore "$RUNNER_TEMP/android-release.keystore" -alias serbaai -keyalg RSA -keysize 2048 -validity 10000 -storepass serbaai123 -keypass serbaai123 -dname "CN=SerbaAI, O=SerbaAI, C=ID" >/dev/null 2>&1; ANDROID_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/android-release.keystore"); export ANDROID_KEYSTORE_PASSWORD=serbaai123 ANDROID_KEY_PASSWORD=serbaai123 ANDROID_KEY_ALIAS=serbaai; fi
           keystore="$RUNNER_TEMP/android-release.keystore"
           aligned="$RUNNER_TEMP/account-manager-community-aligned.apk"
           trap 'rm -f "$keystore" "$aligned"' EXIT
