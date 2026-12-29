@@ -151,9 +151,9 @@ jobs:
         run: node .pro-overlay/scripts/build-social-bridge.mjs --targets ${{ matrix.targets }} --out-dir src-tauri/binaries
       - if: matrix.name != 'Ubuntu'
         env:
-          SerbaAI Multi_EDITION: official
-          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
-          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
+          DIEHAO_EDITION: official
+          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
+          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.name == 'macOS' && '13.0' || '' }}
         run: npm run tauri -- build ${{ matrix.build }} --config ${{ steps.pro_overlay.outputs.enabled == 'true' && 'src-tauri/tauri.desktop.pro.conf.json' || 'src-tauri/tauri.desktop.conf.json' }} --ci
@@ -161,9 +161,9 @@ jobs:
         if: matrix.name == 'Ubuntu'
         shell: bash
         env:
-          SerbaAI Multi_EDITION: official
-          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
-          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
+          DIEHAO_EDITION: official
+          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
+          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
           APPIMAGE_EXTRACT_AND_RUN: '1'
           NO_STRIP: 'true'
@@ -311,14 +311,14 @@ jobs:
       - name: Build pure open-source desktop package
         if: matrix.name != 'Ubuntu'
         env:
-          SerbaAI Multi_EDITION: community
+          DIEHAO_EDITION: community
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.name == 'macOS' && '13.0' || '' }}
         run: npm run tauri -- build ${{ matrix.build }} --config src-tauri/tauri.desktop.conf.json --ci
       - name: Build pure open-source Linux desktop package
         if: matrix.name == 'Ubuntu'
         shell: bash
         env:
-          SerbaAI Multi_EDITION: community
+          DIEHAO_EDITION: community
           APPIMAGE_EXTRACT_AND_RUN: '1'
           NO_STRIP: 'true'
           CARGO_TERM_COLOR: never
@@ -537,9 +537,9 @@ jobs:
       - name: Build test APK
         if: env.APK_VARIANT == 'debug'
         env:
-          SerbaAI Multi_EDITION: official
-          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
-          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
+          DIEHAO_EDITION: official
+          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
+          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: |
           ok=0
@@ -560,9 +560,9 @@ jobs:
       - name: Build release APK
         if: env.APK_VARIANT == 'release'
         env:
-          SerbaAI Multi_EDITION: official
-          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
-          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
+          DIEHAO_EDITION: official
+          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
+          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: |
           ok=0
@@ -756,7 +756,7 @@ jobs:
       - name: Build Community test APK
         if: env.APK_VARIANT == 'debug'
         env:
-          SerbaAI Multi_EDITION: community
+          DIEHAO_EDITION: community
         run: |
           ok=0
           for attempt in 1 2 3; do
@@ -776,7 +776,7 @@ jobs:
       - name: Build Community release APK
         if: env.APK_VARIANT == 'release'
         env:
-          SerbaAI Multi_EDITION: community
+          DIEHAO_EDITION: community
         run: |
           ok=0
           for attempt in 1 2 3; do
@@ -941,9 +941,9 @@ jobs:
       - run: npm ci
       - name: Build unsigned iOS IPA
         env:
-          SerbaAI Multi_EDITION: official
-          SerbaAI Multi_SERVER_URL: ${{ secrets.SerbaAI Multi_SERVER_URL }}
-          SerbaAI Multi_PRO_PUBLIC_KEY_B64: ${{ secrets.SerbaAI Multi_PRO_PUBLIC_KEY_B64 }}
+          DIEHAO_EDITION: official
+          DIEHAO_SERVER_URL: ${{ secrets.DIEHAO_SERVER_URL }}
+          DIEHAO_PRO_PUBLIC_KEY_B64: ${{ secrets.DIEHAO_PRO_PUBLIC_KEY_B64 }}
           MAAM_RELAY_URL: ${{ secrets.MAAM_RELAY_URL }}
         run: bash scripts/build-ios-ipa.sh
       - uses: actions/upload-artifact@v7
@@ -1095,7 +1095,7 @@ jobs:
             --arg notes "$notes" \
             --arg pub_date "$pub_date" \
             --arg release_page_url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" \
-            --arg min_supported_version "${{ vars.SerbaAI Multi_MIN_SUPPORTED_VERSION || '0.9.7' }}" \
+            --arg min_supported_version "${{ vars.DIEHAO_MIN_SUPPORTED_VERSION || '0.9.7' }}" \
             --arg mac_url "${base_url}/account-manager-macos-universal.app.tar.gz" \
             --arg mac_sha "$mac_sha" \
             --argjson mac_size "$mac_size" \
